@@ -2,9 +2,12 @@ package se.fk.rimfrost.adapter.folkbokford;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
 import io.quarkus.test.component.QuarkusComponentTest;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Handler;
+import java.util.logging.Level;
 import java.util.logging.LogRecord;
 
 import org.junit.jupiter.api.AfterAll;
@@ -31,8 +34,8 @@ public class FolkbokfordAdapterLoggingTest
 {
    private static WireMockServer server;
 
-   private final org.jboss.logmanager.Logger adapterLogger = org.jboss.logmanager.Logger
-         .getLogger(FolkbokfordAdapter.class.getName());
+   // Rotloggern, så att även loggrader från Jersey/Apache-klienten kontrolleras
+   private final org.jboss.logmanager.Logger rootLogger = org.jboss.logmanager.Logger.getLogger("");
 
    private final List<LogRecord> records = new ArrayList<>();
 
@@ -41,7 +44,12 @@ public class FolkbokfordAdapterLoggingTest
       @Override
       public void publish(LogRecord record)
       {
-         records.add(record);
+         // INFO och uppåt motsvarar produktionsnivån. Apache HttpClient loggar request-raden
+         // (med personnumret i URL:en) på DEBUG, se krav.md.
+         if (record.getLevel().intValue() >= Level.INFO.intValue())
+         {
+            records.add(record);
+         }
       }
 
       @Override
@@ -80,13 +88,13 @@ public class FolkbokfordAdapterLoggingTest
    void addHandler()
    {
       records.clear();
-      adapterLogger.addHandler(captureHandler);
+      rootLogger.addHandler(captureHandler);
    }
 
    @AfterEach
    void removeHandler()
    {
-      adapterLogger.removeHandler(captureHandler);
+      rootLogger.removeHandler(captureHandler);
    }
 
    @Test
@@ -114,9 +122,15 @@ public class FolkbokfordAdapterLoggingTest
    }
 
    @Test
-   void mappningsfelLoggarIntePersonnummer(FolkbokfordAdapter adapter)
+   void deserialiseringsfelLoggarIntePersonnummer(FolkbokfordAdapter adapter)
    {
       assertNoPersonnummer(adapter, "19990101-2222", FolkbokfordException.ErrorType.UNEXPECTED_ERROR);
+   }
+
+   @Test
+   void mappningsfelLoggarIntePersonnummer(FolkbokfordAdapter adapter)
+   {
+      assertNoPersonnummer(adapter, "19990101-4444", FolkbokfordException.ErrorType.UNEXPECTED_ERROR);
    }
 
    @Test
@@ -148,11 +162,14 @@ public class FolkbokfordAdapterLoggingTest
 
    private static void assertNotContains(String personnummer, Throwable throwable, String what)
    {
-      for (var t = throwable; t != null; t = t.getCause())
+      if (throwable == null)
       {
-         var message = t.getMessage();
-         assertFalse(message != null && message.contains(personnummer),
-               "Meddelandet i " + what + " (" + t.getClass().getSimpleName() + ") innehåller personnummer: " + message);
+         return;
       }
+      // Hela stacktracen, så att både cause-kedjan och suppressed exceptions kontrolleras
+      var stackTrace = new StringWriter();
+      throwable.printStackTrace(new PrintWriter(stackTrace));
+      assertFalse(stackTrace.toString().contains(personnummer),
+            "Stacktracen för " + what + " innehåller personnummer:\n" + stackTrace);
    }
 }
