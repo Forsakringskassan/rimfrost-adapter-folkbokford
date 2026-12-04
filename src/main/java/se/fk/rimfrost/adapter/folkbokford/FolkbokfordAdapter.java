@@ -70,18 +70,16 @@ public class FolkbokfordAdapter
          if (apiResponse == null)
          {
             throw new FolkbokfordException(FolkbokfordException.ErrorType.UNEXPECTED_ERROR,
-                  "An unexpected error occurred while fetching folkbokföringsinformation. Response is null for social security number "
-                        + folkbokfordRequest.personnummer());
+                  "An unexpected error occurred while fetching folkbokföringsinformation. Response is null");
          }
       }
       catch (WebApplicationException ex)
       {
-         throw toFolkbokfordException(ex, folkbokfordRequest);
+         throw toFolkbokfordException(ex);
       }
       catch (ProcessingException ex)
       {
-         var message = "An unexpected error occurred while fetching folkbokföringsinformation for social security number "
-               + folkbokfordRequest.personnummer();
+         var message = "An unexpected error occurred while fetching folkbokföringsinformation";
          LOGGER.error(message, ex);
          throw new FolkbokfordException(FolkbokfordException.ErrorType.UNEXPECTED_ERROR, message, ex);
       }
@@ -92,25 +90,24 @@ public class FolkbokfordAdapter
       }
       catch (Exception ex)
       {
-         var message = "An unexpected error occurred while mapping folkbokföringsinformation response for social security number "
-               + folkbokfordRequest.personnummer() + " to internal response type";
+         var message = "An unexpected error occurred while mapping folkbokföringsinformation response to internal response type";
          LOGGER.error(message, ex);
          throw new FolkbokfordException(FolkbokfordException.ErrorType.UNEXPECTED_ERROR, message, ex);
       }
    }
 
-   private FolkbokfordException toFolkbokfordException(WebApplicationException ex, FolkbokfordRequest folkbokfordRequest)
+   // Personnummer får aldrig ingå i loggrader eller undantagsmeddelanden (FKPOC-1581)
+   private FolkbokfordException toFolkbokfordException(WebApplicationException ex)
    {
-      var personnummer = folkbokfordRequest.personnummer();
       return switch (ex.getResponse().getStatus())
       {
          case 404 -> {
-            var message = "Folkbokföringsinformation not found for social security number " + personnummer;
+            var message = "Folkbokföringsinformation not found for the individual";
             LOGGER.error(message, ex);
             yield new FolkbokfordException(FolkbokfordException.ErrorType.NOT_FOUND, message);
          }
          case 400 -> {
-            var message = "Bad request while fetching folkbokföringsinformation for social security number " + personnummer;
+            var message = "Bad request while fetching folkbokföringsinformation";
             LOGGER.error(message, ex);
             yield new FolkbokfordException(FolkbokfordException.ErrorType.BAD_REQUEST, message);
          }
@@ -120,8 +117,7 @@ public class FolkbokfordAdapter
             yield new FolkbokfordException(FolkbokfordException.ErrorType.SERVICE_UNAVAILABLE, message);
          }
          default -> {
-            var message = "An unexpected error occurred while fetching folkbokföringsinformation for social security number "
-                  + personnummer;
+            var message = "An unexpected error occurred while fetching folkbokföringsinformation";
             LOGGER.error(message, ex);
             yield new FolkbokfordException(FolkbokfordException.ErrorType.UNEXPECTED_ERROR, message, ex);
          }
