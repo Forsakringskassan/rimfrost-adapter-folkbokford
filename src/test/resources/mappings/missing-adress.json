@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPathPattern": "/folkbokforing/19990101-4444"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "id": "19990101-4444",
+      "fornamn": "fornamn",
+      "efternamn": "efternamn",
+      "kon": "M"
+    }
+  }
+}
