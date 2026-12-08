@@ -2,6 +2,20 @@
 
 Changelog of rimfrost-adapter-folkbokford.
 
+## 1.1.9 (2026-12-08)
+
+### Bug Fixes
+
+-  åtgärda review-kommentarer (FKPOC-1581) ([c667b](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/c667bc193ba6dee) LisaWedin_Ductus)  
+-  logga inte personnummer i FolkbokfordAdapter (FKPOC-1581) ([599e3](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/599e37cdcbae8f0) LisaWedin_Ductus)  
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.2 ([455f7](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/455f77c9a481f44) renovate[bot])  
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.1.2 ([d4317](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/d4317395efb2fd7) renovate[bot])  
+
+### Dependency updates
+
+- update forsakringskassan/.github digest to 1c8b290 ([d83a9](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/d83a90545f2c2ad) renovate[bot])  
+## rimfrost-1_3 (2026-11-11)
+
 ## 1.1.8 (2026-11-11)
 
 ### Bug Fixes
