@@ -2,6 +2,21 @@
 
 Changelog of rimfrost-adapter-folkbokford.
 
+## 1.2.0 (2026-12-28)
+
+### Features
+
+-  lägg till dep-check workflow för interna beroenden ([cb0fc](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/cb0fc97917ab152) Ulf Slunga)  
+
+### Bug Fixes
+
+-  **deps**  update dependency io.quarkus:quarkus-bom to v3.40.2.1 ([3e574](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/3e5740dc234e06c) renovate[bot])  
+-  **deps**  update jackson monorepo to v2.23.1 ([7a1a3](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/7a1a385376ca2e6) renovate[bot])  
+
+### Dependency updates
+
+- update dependency org.wiremock:wiremock to v3.13.3 ([59655](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/59655353201ba77) renovate[bot])  
+- update forsakringskassan/.github digest to 28e041c ([1d147](https://github.com/Forsakringskassan/rimfrost-adapter-folkbokford/commit/1d1477bcf46b58e) renovate[bot])  
 ## 1.1.9 (2026-12-08)
 
 ### Bug Fixes
